@@ -16,7 +16,7 @@ const rl = readline.createInterface({
 const TOOLS = [
   {
     "name": "brazil_fuel_prices",
-    "description": "Queries real-time audited retail fuel prices across all 27 Brazilian Federative Units (UFs) and 417+ cities from Brazil's National Petroleum Agency (ANP). Covers Regular Gasoline (Gasolina Comum), Additive Gasoline (Gasolina Aditivada), Hydrous Ethanol (Etanol Hidratado), Diesel S10, Diesel S500, and CNG (GNV). Calculates official 70% biofuel economic parity ratio and price dispersion across 5,939 monitored gas stations across all 27 Brazilian states (official ANP weekly audited sample). When to use: Retrieve current station-level and statewide retail fuel prices and ethanol vs gasoline parity in Brazil. When NOT to use: Do NOT use for residential cooking gas LPG prices or freight transport rates. Explicit routing rules: Use brazil_fuel_prices instead of brazil_lpg_gas_prices when querying vehicle fuels (gasoline, ethanol, diesel, CNG). Use brazil_lpg_gas_prices instead of brazil_fuel_prices for residential 13kg cooking gas cylinders. Use brazil_freight_logistics instead of brazil_fuel_prices when calculating freight transport rates and diesel logistical cost impact. Read-only and idempotent operation; no authentication required up to 60 req/min.",
+    "description": "Queries real-time audited retail fuel prices across all 27 Brazilian Federative Units (UFs) and 417 cities from Brazil's National Petroleum Agency (ANP). Covers Regular Gasoline (Gasolina Comum), Additive Gasoline (Gasolina Aditivada), Hydrous Ethanol (Etanol Hidratado), Diesel S10, Diesel S500, and CNG (GNV). Calculates official 70% biofuel economic parity ratio and price dispersion across 5,927 monitored gas stations across all 27 Brazilian states (official ANP weekly audited sample). When to use: Retrieve current station-level and statewide retail fuel prices and ethanol vs gasoline parity in Brazil. When NOT to use: Do NOT use for residential cooking gas LPG prices or freight transport rates. Explicit routing rules: Use brazil_fuel_prices instead of brazil_lpg_gas_prices when querying vehicle fuels (gasoline, ethanol, diesel, CNG). Use brazil_lpg_gas_prices instead of brazil_fuel_prices for residential 13kg cooking gas cylinders. Use brazil_freight_logistics instead of brazil_fuel_prices when calculating freight transport rates and diesel logistical cost impact. Read-only and idempotent operation; no authentication required up to 60 req/min.",
     "annotations": {
       "title": "Brazil Retail Fuel Prices & Biofuel Parity (ANP)",
       "readOnlyHint": true,
@@ -465,7 +465,7 @@ const TOOLS = [
   },
   {
     "name": "brazil_lpg_gas_prices",
-    "description": "Queries official audited retail prices of residential cooking gas (13kg LPG cylinder / Botijao de Gas GLP P13) sourced from Brazil's National Petroleum Agency (ANP) across 13,145+ authorized resellers in all 27 Brazilian states. Updated weekly with distributor markups and regional dispersion. When to use: Look up residential 13kg cooking gas prices by state or city in Brazil. When NOT to use: Do NOT use for vehicle fuels such as gasoline, ethanol, or CNG or electricity tariffs. Explicit routing rules: Use brazil_lpg_gas_prices instead of brazil_fuel_prices for residential cooking gas cylinders. Use brazil_fuel_prices instead of brazil_lpg_gas_prices for vehicle fuels (gasoline, ethanol, diesel). Use brazil_energy_tariffs instead of brazil_lpg_gas_prices when comparing electric induction cooking tariffs. Read-only and idempotent operation; no authentication required up to 60 req/min.",
+    "description": "Queries official audited retail prices of residential cooking gas (13kg LPG cylinder / Botijao de Gas GLP P13) sourced from Brazil's National Petroleum Agency (ANP) across 3,613 authorized resellers in all 27 Brazilian states. Updated weekly with distributor markups and regional dispersion. When to use: Look up residential 13kg cooking gas prices by state or city in Brazil. When NOT to use: Do NOT use for vehicle fuels such as gasoline, ethanol, or CNG or electricity tariffs. Explicit routing rules: Use brazil_lpg_gas_prices instead of brazil_fuel_prices for residential cooking gas cylinders. Use brazil_fuel_prices instead of brazil_lpg_gas_prices for vehicle fuels (gasoline, ethanol, diesel). Use brazil_energy_tariffs instead of brazil_lpg_gas_prices when comparing electric induction cooking tariffs. Read-only and idempotent operation; no authentication required up to 60 req/min.",
     "annotations": {
       "title": "Brazil Audited Residential Cooking Gas Prices (ANP 13kg LPG)",
       "readOnlyHint": true,
@@ -795,6 +795,34 @@ const TOOLS = [
       ],
       "additionalProperties": false
     }
+  },
+  {
+    "name": "brazil_supplements_anvisa_audit",
+    "description": "Queries the official ANVISA and INCQS/Fiocruz laboratory audit of creatine and dietary supplements in Brazil (RDC No. 243/2018, 41 brands analyzed) and computes deterministic cost-per-dose (3g or custom) vs. in-natura beef parity. Returns official gov.br/anvisa and incqs.fiocruz.br verification links, purity compliance status, labeling status, manufacturer legal name, and exact mathematical cost per gram.",
+    "annotations": {
+      "title": "Brazil ANVISA/INCQS Supplement Purity & Cost-per-Dose Oracle",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "marca": {
+          "type": "string",
+          "description": "Optional brand name filter (e.g., 'atlhetica', 'soldiers', 'max titanium', 'growth', 'integralmedica', 'dux', 'probiotica', 'dark lab'). Leave empty to list all audited brands.",
+          "default": ""
+        },
+        "dose_diaria_gramas": {
+          "type": "number",
+          "description": "Daily creatine dose in grams for deterministic cost parity calculation vs. raw beef. Defaults to 3.",
+          "default": 3
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
   }
 ];
 
@@ -818,7 +846,7 @@ rl.on('line', (line) => {
             prompts: { listChanged: false },
             resources: { subscribe: false, listChanged: false }
           },
-          serverInfo: { name: "mestrepratico-brazil-prices-mcp", version: "1.6.0" }
+          serverInfo: { name: "mestrepratico-brazil-prices-mcp", version: "2.1.0" }
         }
       });
     } else if (rpc.method === "notifications/initialized" || (rpc.method && rpc.method.startsWith("notifications/"))) {
@@ -833,7 +861,7 @@ rl.on('line', (line) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "User-Agent": "MestrePratico-MCP-Stdio/1.6.0"
+          "User-Agent": "MestrePratico-MCP-Stdio/2.1.0"
         }
       }, (res) => {
         let body = "";

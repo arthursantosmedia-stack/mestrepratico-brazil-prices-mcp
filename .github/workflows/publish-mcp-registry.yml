@@ -18,6 +18,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Verify server.json version matches Git tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          SRV_VER=$(node -p "require('./server.json').version")
+          PKG_VER=$(node -p "require('./package.json').version")
+          echo "Tag: $TAG_VER | server.json: $SRV_VER | package.json: $PKG_VER"
+          if [ "$TAG_VER" != "$SRV_VER" ] || [ "$TAG_VER" != "$PKG_VER" ]; then
+            echo "::error::Version mismatch! Tag v$TAG_VER must match server.json ($SRV_VER) and package.json ($PKG_VER)."
+            exit 1
+          fi
+
       - name: Install mcp-publisher
         run: |
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher

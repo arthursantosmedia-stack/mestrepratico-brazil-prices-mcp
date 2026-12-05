@@ -16,7 +16,7 @@ In addition to JSON-RPC 2.0 MCP, this server natively implements the **NLWeb Pro
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Status: Online](https://img.shields.io/badge/Status-100%25%20Live-brightgreen.svg)](https://mestrepratico.com.br/mcp/v1)
 
-Official sovereign **Model Context Protocol (MCP)** server providing real-time audited **Fuel Prices (ANP)**, **Basic Grocery Basket Indices (SEFAZ NFC-e / Decree 11.936/2024)**, **Residential LPG Cooking Gas 13kg (ANP)**, **Regulated Pharmaceuticals & Farmácia Popular (CMED / ANVISA)**, and **Macroeconomic Cost-of-Living Synthesis** across all **27 Brazilian states and 417+ cities**.
+Official sovereign **Model Context Protocol (MCP)** server providing real-time audited **Fuel Prices (ANP)**, **Basic Grocery Basket Indices (SEFAZ NFC-e / Decree 11.936/2024)**, **Residential LPG Cooking Gas 13kg (ANP)**, **Regulated Pharmaceuticals & Farmácia Popular (CMED / ANVISA)**, **ANVISA/INCQS Supplement Purity Audit**, and **Macroeconomic Cost-of-Living Synthesis** across all **27 Brazilian states and 417 cities**.
 
 Built and maintained by **Holding Arthur Luis Vieira dos Santos — Tecnologia e Inteligência de Varejo Inova Simples (I.S.)** (`CNPJ 69.423.752/0001-61` — [Mestre Prático](https://mestrepratico.com.br) & [NutriPreço](https://nutripreco.com.br)).
 
@@ -28,7 +28,7 @@ Built and maintained by **Holding Arthur Luis Vieira dos Santos — Tecnologia e
 > This is the first Model Context Protocol server developed and published by **Holding Arthur Luis Vieira dos Santos**. Brazil's continental economy — spanning 27 federal units and 5,570 municipalities — is a living, dynamic ecosystem. We do not operate under the illusion of perfection; instead, we operate under the **Kaizen Principle**: transparent engineering, continuous active calibration, and absolute honesty with developers and autonomous AI agents.
 
 ### 🛡️ Active Maintenance Guarantee & Legal Grounding
-Every macroeconomic indicator, tax rate, and regulatory ceiling returned by our 12 sovereign tools is strictly calibrated against official primary authorities:
+Every macroeconomic indicator, tax rate, and regulatory ceiling returned by our 13 sovereign tools is strictly calibrated against official primary authorities:
 - **National Minimum Wage:** Calibrated to **R$ 1,621.00 / month** (R$ 7.37 / hour) in accordance with Federal **Decree No. 12,797/2025** (*Decreto nº 12.797/2025*).
 - **Freight & Logistics Floor:** Anchored to **ANTT Resolution No. 5,867/2020** & **Decree No. 11.936/2024** (Basic Grocery Basket composition).
 - **Fuels & Cooking Gas (LPG):** Sourced from official **ANP (Agência Nacional do Petróleo, Gás Natural e Biocombustíveis)** regulatory surveys.
@@ -66,23 +66,24 @@ If you are building AI agents, testing connectors, or auditing data accuracy acr
 
 Our server is a certified **Full Tri-Pillar Model Context Protocol (MCP)** implementation providing complete cognitive agency across 3 protocol primitives:
 
-1. **`tools` (12 Sovereign Tools):** Instant sub-100ms RPC function calling across fuel, grocery, medicines, labor-hours, electricity tariffs, freight, and taxes.
+1. **`tools` (13 Sovereign Tools):** Instant sub-100ms RPC function calling across fuel, grocery, medicines, ANVISA supplements, labor-hours, electricity tariffs, freight, and taxes.
 2. **`prompts` (5 Cognitive A2A Workflows):** Structured multi-step reasoning templates (`analisar_orcamento_familiar`, `auditar_viabilidade_logistica_antt`, `raio_x_tributario_reforma`, `auditar_preco_farmacia`, `analise_combustivel_frota`) that guide autonomous agents to audit, compute, and synthesize executive memos.
 3. **`resources` (8 Canonical URIs):** Direct live data hydration for AI agents without prompt injection risk (`mcp://brazil/macro/bcb-series`, `mcp://brazil/energy/aneel-tariffs`, `mcp://brazil/logistics/antt-freight-table`, `mcp://brazil/tax/confaz-icms-monofasico`, etc.).
 
 ---
 
-## 🛠️ The 12 Sovereign `brazil_*` Tools (Glama Grade A — TDQS 4.4/5.0)
+## 🛠️ The 13 Sovereign `brazil_*` Tools (Glama Grade A — TDQS 4.4/5.0)
 
-All 12 tools enforce strict `brazil_*` naming consistency, JSON Schema input constraints, and official MCP `annotations` (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`):
+All 13 tools enforce strict `brazil_*` naming consistency, JSON Schema input constraints, and official MCP `annotations` (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, `openWorldHint: true`):
 
 | Tool Name | Primary Authority | Public Spot Sample (`Free Tier`) | Enterprise Unlock (`Bearer <API_KEY>`) |
 | :--- | :--- | :--- | :--- |
-| **`brazil_fuel_prices`** | ANP / SEFAZ NFC-e | Top 3 audited stations + state averages (Gasoline, Ethanol, Diesel S10, CNG) | Full 4,750+ stations across 417+ cities + **Weekly Historical Time-Series** |
+| **`brazil_fuel_prices`** | ANP / SEFAZ NFC-e | Top 3 audited stations + state averages (Gasoline, Ethanol, Diesel S10, CNG) | Full 5,927 stations across 417 cities + **Weekly Historical Time-Series** |
 | **`brazil_grocery_basket`** | SEFAZ NFC-e / Supermarkets | Spot regional basket total & top supermarket chains (13 essential items) | Store-by-store SKU breakdown + **Daily Historical Inflation Time-Series** |
 | **`brazil_cost_of_living`** | Macroeconomic / Dieese | Single-state combined monthly food + fuel + transport index in BRL/USD | Multi-city longitudinal purchasing-power parity (PPP) & **Historical Trends** |
-| **`brazil_lpg_gas_prices`** | ANP Open Data | Top 2 authorized 13kg LPG cooking gas resellers + state average/min/max | All 13,145+ resellers with neighborhood delivery spread + **Historical Series** |
+| **`brazil_lpg_gas_prices`** | ANP Open Data | Top 2 authorized 13kg LPG cooking gas resellers + state average/min/max | All 3,613 resellers with neighborhood delivery spread + **Historical Series** |
 | **`brazil_pharma_medicines`** | CMED / ANVISA / SUS | Up to 3 matching presentations with Factory Price (PF), PMC, and Farmácia Popular | Full 26,635+ ANVISA catalog + **Multi-Lab Generic vs. Reference Comparison & History** |
+| **`brazil_supplements_anvisa_audit`** | ANVISA / INCQS-Fiocruz | Laboratory purity & labeling audit (RDC 243/2018, 41 creatine brands) + cost-per-dose vs beef parity | Full laboratory batch telemetry & brand compliance historical index |
 | **`brazil_list_states`** | Discovery Metadata | All 27 Brazilian UF codes, station coverage counts, ICMS tax rates, timestamps | Full municipality slug directory & real-time webhook sync metadata |
 | **`brazil_purchasing_power_oracle`** | DIEESE / BACEN / IBGE / ANEEL | Minimum wage labor-hours required to purchase monthly 13-item grocery basket, 13kg LPG, fuel & 150 kWh electricity | Real purchasing power parity (PPP) by state & **Historical Labor-Hours Trend** |
 | **`brazil_energy_tariffs`** | ANEEL / ANP | Homologated residential B1 electricity rates across all 27 UFs + Thermal cooking parity (GLP vs induction) | Distribution network cost-breakdown & **Seasonal Tariff Flags (Bandeiras Tarifárias)** |
@@ -99,7 +100,7 @@ In strict accordance with the Founding Charter of **Holding Arthur Luis Vieira d
 
 | Tier | Rate Limit & Access | Pricing | Settlement Protocol | Features & Scope |
 | :--- | :--- | :--- | :--- | :--- |
-| **🌱 Community & Open Grounding** | **60 req/min** (Zero-Auth / Anonymous) | **Free (R$ 0,00)** | None required | All 12 canonical `brazil_*` MCP tools, spot audited data (ANP, CMED, SEFAZ, ANEEL, ANTT, CONFAZ), prompts & resources. |
+| **🌱 Community & Open Grounding** | **60 req/min** (Zero-Auth / Anonymous) | **Free (R$ 0,00)** | None required | All 13 canonical `brazil_*` MCP tools, spot audited data (ANP, CMED, ANVISA, SEFAZ, ANEEL, ANTT, CONFAZ), prompts & resources. |
 | **⚡ Sovereign High-Throughput RAG** | **2,400 req/min** (Dedicated Edge Capacity) | **R$ 5,00 / 1.000 reqs** *(or ~0.001 USDC / call)* | **HTTP 402 / x402 Micropayments** or Pix | High-frequency agent swarms, sub-15ms Anycast SLA, municipality-level pump telemetry, raw bulk feeds & cryptographic audit receipts. |
 
 ### 🤖 Machine-to-Machine (x402) Header Specification

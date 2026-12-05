@@ -2,7 +2,7 @@
   "serverInfo": {
     "name": "mestrepratico-brazil-oracle",
     "title": "Mestre Prático — Brazil Sovereign Real-Economy Oracle (A2A Ready)",
-    "version": "1.8.0"
+    "version": "2.1.0"
   },
   "authentication": {
     "required": false,
@@ -26,7 +26,7 @@
   "tools": [
     {
       "name": "brazil_fuel_prices",
-      "description": "Queries real-time audited retail fuel prices in Brazil (Regular Gasoline, Additive Gasoline, Hydrous Ethanol, Diesel S10, and CNG) sourced from Brazil's National Petroleum Agency (ANP) across 4,750+ stations in all 27 states and 417+ cities. Updated weekly with daily SEFAZ NFC-e cross-validation. Read-only operation; no authentication required for standard rate limits (60 req/min, max 50 stations returned per call). Use brazil_list_states first to discover valid state codes (uf), or brazil_compare_regions to compare averages between two states.",
+      "description": "Queries real-time audited retail fuel prices in Brazil (Regular Gasoline, Additive Gasoline, Hydrous Ethanol, Diesel S10, and CNG) sourced from Brazil's National Petroleum Agency (ANP) across 5,927 stations in all 27 states and 417 cities. Updated weekly with daily SEFAZ NFC-e cross-validation. Read-only operation; no authentication required for standard rate limits (60 req/min, max 50 stations returned per call). Use brazil_list_states first to discover valid state codes (uf), or brazil_compare_regions to compare averages between two states.",
       "annotations": {
         "title": "Brazil Audited Fuel Prices (ANP)",
         "readOnlyHint": true,
@@ -259,7 +259,7 @@
     },
     {
       "name": "brazil_lpg_gas_prices",
-      "description": "Queries official audited prices of residential cooking gas (13kg LPG cylinder / Botijao GLP P13) sourced from Brazil's National Petroleum Agency (ANP) across 13,145+ authorized resellers in all 27 Brazilian states. Updated weekly. Read-only operation; no authentication required up to 60 req/min. Use brazil_list_states to list valid UF codes or brazil_compare_regions to compare LPG costs between states.",
+      "description": "Queries official audited prices of residential cooking gas (13kg LPG cylinder / Botijao GLP P13) sourced from Brazil's National Petroleum Agency (ANP) across 3,613 authorized resellers in all 27 Brazilian states. Updated weekly. Read-only operation; no authentication required up to 60 req/min. Use brazil_list_states to list valid UF codes or brazil_compare_regions to compare LPG costs between states.",
       "annotations": {
         "title": "Brazil 13kg LPG Cooking Gas Prices (ANP)",
         "readOnlyHint": true,
@@ -430,6 +430,34 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "brazil_supplements_anvisa_audit",
+      "description": "Queries the official ANVISA and INCQS/Fiocruz laboratory audit of creatine and dietary supplements in Brazil (RDC No. 243/2018, 41 brands analyzed) and computes deterministic cost-per-dose (3g or custom) vs. in-natura beef parity. Returns official gov.br/anvisa and incqs.fiocruz.br verification links, purity compliance status, labeling status, manufacturer legal name, and exact mathematical cost per gram.",
+      "annotations": {
+        "title": "Brazil ANVISA/INCQS Supplement Purity & Cost-per-Dose Oracle",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "marca": {
+            "type": "string",
+            "description": "Optional brand name filter (e.g., 'atlhetica', 'soldiers', 'max titanium', 'growth', 'integralmedica', 'dux', 'probiotica', 'dark lab'). Leave empty to list all audited brands.",
+            "default": ""
+          },
+          "dose_diaria_gramas": {
+            "type": "number",
+            "description": "Daily creatine dose in grams for deterministic cost parity calculation vs. raw beef. Defaults to 3.",
+            "default": 3
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      }
     }
   ],
   "prompts": [
@@ -579,5 +607,5 @@
       "mimeType": "application/json"
     }
   ],
-  "version": "1.8.0"
+  "version": "2.1.0"
 }
